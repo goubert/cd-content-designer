@@ -1,0 +1,126 @@
+/* ===== PÁGINA DE LISTAGEM DE PROJETOS ===== */
+
+.projetos-page { padding-top: 68px; }
+
+.nav-active { color: var(--purple) !important; font-weight: 700 !important; }
+
+/* Hero da página */
+.projetos-page-hero {
+  padding: 72px 0 48px;
+  background: linear-gradient(135deg, var(--pink-light) 0%, var(--lavender) 100%);
+  text-align: center;
+}
+
+.projetos-page-hero h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.projetos-page-hero p {
+  font-size: 17px;
+  color: var(--gray-700);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Filtros */
+.projetos-filtros {
+  border-bottom: 1px solid var(--gray-200);
+  background: var(--white);
+  position: sticky;
+  top: 68px;
+  z-index: 10;
+}
+
+.filtros-bar {
+  display: flex;
+  gap: 8px;
+  padding: 16px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filtros-bar::-webkit-scrollbar { display: none; }
+
+.filtro-btn {
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1.5px solid var(--gray-200);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-700);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  font-family: var(--font);
+}
+
+.filtro-btn:hover { border-color: var(--purple); color: var(--purple); }
+
+.filtro-btn.active {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: var(--white);
+}
+
+/* Grid de projetos */
+.projetos-lista { padding: 64px 0 100px; }
+
+.projetos-full-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+  margin-bottom: 40px;
+}
+
+.projeto-card-full {
+  background: var(--gray-100);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.projeto-card-full:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+
+.projeto-card-full .projeto-img {
+  height: 240px;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+.projeto-card-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.projeto-card-body h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.projeto-card-full[data-hidden="true"] { display: none; }
+
+/* Contador */
+.projetos-count {
+  font-size: 13px;
+  color: var(--gray-500);
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .projetos-full-grid { grid-template-columns: 1fr; }
+  .projeto-card-full .projeto-img { height: 180px; }
+}
